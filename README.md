@@ -154,6 +154,8 @@ The collection in `postman/Books-API.postman_collection.json` holds 18 requests 
 | CRUD (valid requests)                    | 7        | List, create, read, two updates, delete, and reading the deleted book (`404`) |
 | Validation and errors (invalid requests) | 11       | Missing and empty fields, wrong types, broken JSON, empty `PATCH`, unknown ids, a non-numeric id, an unknown route |
 
+Expected result: 18 requests, 39 passed checks, 0 failed.
+
 "Create a book" saves the new id in the `bookId` collection variable and the requests after it reuse that id, so the first folder has to run in order. The base URL is the `baseUrl` collection variable.
 
 The same collection can be run from the terminal:
@@ -176,6 +178,11 @@ I built this project with [Claude Code](https://claude.com/claude-code), Anthrop
 - Claude Code wrote the code, the configuration files, the Postman collection and this README. It followed the structure and the error-handling style of the Express example from the course.
 - It explained in Arabic how the layers work together.
 
+**What I did myself**
+
+- I created the GitHub repository and provided it.
+- I imported the collection into Postman, started the server with `npm run dev` and ran the collection: all 18 requests and 39 checks passed.
+
 **Decisions Claude Code made**
 
 The task left these open and Claude Code chose them:
@@ -193,3 +200,5 @@ The task left these open and Claude Code chose them:
 - Claude Code started the server and ran the Postman collection with `newman`, Postman's command-line runner: 18 requests, 39 checks, 0 failures.
 - It sent extra requests with `curl` for cases outside the collection: a `PATCH` with no body, a body that only contains `id`, and the ids `0` and `1.5`. All returned `400`.
 - `npm run dev` was started to confirm that the development script works.
+- The published repository was cloned into an empty folder, installed with `npm install`, built, and the collection was run against it again with the same result.
+- I ran the collection myself in the Postman app, as described above.
